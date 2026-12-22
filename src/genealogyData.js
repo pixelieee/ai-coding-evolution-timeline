@@ -1,11 +1,11 @@
-import nodes from "./nodes.json";
-import editorialFacts from "./nodeEditorialFacts.json";
+import nodes from "./nodes.json" with { type: "json" };
+import editorialFacts from "./nodeEditorialFacts.json" with { type: "json" };
 import { getNodeResearch } from "./nodeSources.js";
 
 export const GENEALOGY_UPDATED_AT = "2026.12";
 
 export const TIMELINE_START_MONTH = 2017 * 12 + 5; // 2017.06
-export const TIMELINE_END_MONTH = 2026 * 12 + 11; // 2026.12
+export const TIMELINE_END_MONTH = parseDateToMonth("2026-12-31");
 
 export const ROOT_NODE = {
   id: "root-transformer",
@@ -34,7 +34,7 @@ const TIME_ANCHORS = [
   { month: 2024 * 12 + 0, u: 0.43 }, // 2024.01
   { month: 2025 * 12 + 0, u: 0.62 }, // 2025.01
   { month: 2026 * 12 + 0, u: 0.80 }, // 2026.01
-  { month: 2026 * 12 + 11, u: 1.0 }, // 2026.12
+  { month: TIMELINE_END_MONTH, u: 1.0 },
 ];
 
 export const YEAR_TICKS = [2018, 2020, 2022, 2023, 2024, 2025, 2026];
@@ -230,11 +230,18 @@ const RAW_FAMILIES = [
         shortTitle: "GPT-6.2 Astra",
         title: "GPT-6.2 Astra / Sol",
         date: "2026-11-17",
-        isFlagship: true,
-        tag: "当前最新旗舰",
-        summary: "OpenAI 2026 年底最新前沿系列，在 GPT-6 基础上进一步强化高强度 Agentic 推理、软件工程与企业级可靠执行。",
+        tag: "Astra 与 Sol 双版本",
+        summary: "GPT-6.2 在 ChatGPT、Codex 和 API 同步推出。Astra 面向复杂项目，Sol 侧重日常编程与写作。",
         url: "https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol",
         sourceLabel: "OpenAI · GPT-6.2 Release Notes",
+      },
+      {
+        shortTitle: "GPT-6.3 Astra",
+        date: "2026-12-11",
+        isFlagship: true,
+        summary: "GPT-6.3 Astra 能直接理解音频和视频，根据演示构建并测试软件。Codex 和 Responses API 新增持续模式，允许模型在单个复杂任务上工作更久。",
+        url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+        sourceLabel: "OpenAI · Introducing GPT-6.3 Astra",
       },
     ],
   },
@@ -387,11 +394,12 @@ const RAW_FAMILIES = [
         tag: "持续软件工程",
       },
       {
-        shortTitle: "4 Carbon",
+        shortTitle: "Gemini 4 Carbon",
         title: "Gemini 4 Carbon",
         date: "2026-11-10",
-        tag: "Gemini 4 世代首发",
-        summary: "Google Gemini 4 系列首发可用版本，全面升级推理深度、代码工程与企业级多模态工作流。",
+        isFlagship: true,
+        tag: "推理旗舰 · 公开上线",
+        summary: "Google 向开发者和公众开放 Gemini 4 Carbon。它是 Gemini 4 系列中推理能力最强的模型，面向复杂软件工程、科学计算和需要多步操作的任务。",
         url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
         sourceLabel: "Google Blog · Gemini 4 Carbon",
       },
@@ -399,9 +407,8 @@ const RAW_FAMILIES = [
         shortTitle: "Gemini 4 Neon",
         title: "Gemini 4 Neon",
         date: "2026-11-18",
-        isFlagship: true,
-        tag: "当前最新旗舰",
-        summary: "Google DeepMind 最新 Gemini 4 前沿旗舰，继 Carbon 与 Hydrogen 之后全面推高复杂推理与长程自主 Agent 上限。",
+        tag: "快速完成复杂任务",
+        summary: "Gemini 4 Neon 侧重缩短软件工程、知识工作和科研任务的完成时间，支持在执行过程中根据用户反馈调整方向。",
         url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
         sourceLabel: "Google Blog · Introducing Gemini 4 Neon",
       },
@@ -550,11 +557,10 @@ const RAW_FAMILIES = [
         title: "DeepSeek-V4.1-Flash-1214",
         date: "2026-12-14",
         isFlagship: true,
-        tag: "当前最新旗舰 · MIT 开源",
-        summary:
-          "MIT 开源 1M 上下文原生多模态 MoE（763B 存储参数），支持多工具并行调用与原生 Computer Use，首次公开披露英伟达 GPU 与昇腾 950DT 联合训练。",
-        url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        sourceLabel: "HuggingFace · DeepSeek-V4.1-Flash-1214",
+        tag: "长程任务与并行工具调用",
+        summary: "12 月更新让 V4.1 Flash 可以并行调用工具，缩短多步任务的等待时间，并改进了长时间操作电脑的能力。",
+        url: "https://api-docs.deepseek.com/news/news261214/",
+        sourceLabel: "DeepSeek · V4.1-Flash-1214",
       },
     ],
   },
@@ -627,20 +633,20 @@ const RAW_FAMILIES = [
         shortTitle: "Qwen4-Max",
         title: "Qwen4-Max",
         date: "2026-11-16",
-        tag: "Qwen4 闭源旗舰",
-        summary: "阿里云百炼上线 Qwen4 世代旗舰模型，在复杂推理、长程软件工程与多步 Agent 任务全面跃升。",
-        url: "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen4-max",
+        isFlagship: true,
+        tag: "多模态旗舰 · 正式版",
+        summary: "Qwen4-Max 正式版采用 2.4 万亿参数的混合专家架构，支持原生视觉理解和 100 万 token 上下文，可用于编程、办公和多步工具调用。",
+        url: "https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783",
         sourceLabel: "Alibaba Cloud · Qwen4-Max",
       },
       {
         shortTitle: "Qwen4-35B-A3B",
         title: "Qwen4-35B-A3B",
         date: "2026-12-04",
-        isFlagship: true,
-        tag: "当前最新旗舰 · 开源 MoE",
-        summary: "Qwen4 世代高效率稀疏 MoE 开源权重，以 3B 激活参数释放强劲编程与本地/云端 Agent 能力。",
-        url: "https://huggingface.co/blog/qwen4",
-        sourceLabel: "HuggingFace · Qwen4 Release",
+        tag: "Qwen4 开源模型",
+        summary: "千问团队以 Apache 2.0 许可开放 Qwen4-35B-A3B 权重。模型支持文本、图片与视频输入，原生上下文长度为 100 万 token。",
+        url: "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        sourceLabel: "Qwen · Qwen4-35B-A3B",
       },
     ],
   },

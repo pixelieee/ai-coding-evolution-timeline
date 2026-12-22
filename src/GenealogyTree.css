@@ -966,6 +966,55 @@
   background: rgba(51, 65, 85, 0.95);
 }
 
+/* Keep the full model name and date visible on narrower nine-column layouts. */
+@media (max-width: 1535px) {
+  .gt-desktop .gt-node-pill {
+    gap: 3px;
+    padding-inline: 4px;
+  }
+
+  .gt-desktop .gt-node-name {
+    font-size: 10px;
+  }
+
+  .gt-desktop .gt-node-date {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 1365px) {
+  .gt-desktop .gt-node-pill {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding-inline: 2px;
+    line-height: 1;
+  }
+
+  .gt-desktop .gt-node-dot {
+    display: none;
+  }
+
+  .gt-desktop .gt-node-name {
+    max-width: 100%;
+    font-size: 9.5px;
+  }
+
+  .gt-desktop .gt-family-header {
+    gap: 4px;
+    padding-inline: 3px;
+  }
+
+  .gt-desktop .gt-family-header-text strong,
+  .gt-desktop .gt-flagship-name {
+    font-size: 10px;
+  }
+
+  .gt-desktop .gt-flagship-capsule {
+    padding-inline: 1px;
+  }
+}
+
 /* Mobile Responsive Layout (< 960px, tested cleanly at 390x844) */
 .gt-page.gt-mobile {
   height: calc(100dvh - 58px - 54px);

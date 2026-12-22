@@ -94,7 +94,10 @@ function computeActiveTipY(progress, family, positionedTrunk, headerBottomY, fla
   }
   const stops = [
     { p: family.debutProgress, y: headerBottomY },
-    ...positionedTrunk.map((entry) => ({ p: entry.node.progress, y: entry.y })),
+    // Later variants light up independently after the beam reaches the flagship.
+    ...positionedTrunk
+      .filter(({ node }) => node.progress < family.flagship.progress)
+      .map(({ node, y }) => ({ p: node.progress, y })),
     { p: family.flagship.progress, y: flagshipTopY },
   ];
 
@@ -320,7 +323,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
     let count = 0;
     for (const family of MODEL_FAMILIES) {
       for (const m of family.milestones) {
-        if (progress >= m.progress - 0.002) count += 1;
+        if (progress >= m.progress) count += 1;
       }
     }
     return count;
@@ -344,7 +347,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
       const flagshipTopY = canvasHeight - flagshipHeight - flagshipBottomPad;
       const trunkTopY = headerBottomY + 18;
       const trunkBottomY = flagshipTopY - 18;
-      const minGap = clamp(Math.floor((trunkBottomY - trunkTopY) / 9.8), 26, 38);
+      const minGap = clamp(Math.floor((trunkBottomY - trunkTopY) / 10), 26, 38);
 
       const columns = MODEL_FAMILIES.map((family, index) => {
         const cx = railLeft + index * colWidth + colWidth / 2;
@@ -352,7 +355,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
         const branchStart = Math.max(0, family.debutProgress - 0.09);
         const branchFill = clamp((progress - branchStart) / Math.max(family.debutProgress - branchStart, 0.02), 0, 1);
         const activeTipY = computeActiveTipY(progress, family, positionedTrunk, headerBottomY, flagshipTopY);
-        const flagshipLit = progress >= family.flagship.progress - 0.002;
+        const flagshipLit = progress >= family.flagship.progress;
         return {
           family,
           index,
@@ -396,8 +399,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
     }
 
     // Desktop panoramic fit: edge-to-edge 9 columns aligned inside 1600x900 cleanly.
-    const canvasWidth = Math.max(1080, stageSize.width);
-    const canvasHeight = Math.max(660, stageSize.height);
+    const { width: canvasWidth, height: canvasHeight } = stageSize;
     const railLeft = 56;
     const rightPad = 24;
     const usableWidth = canvasWidth - railLeft - rightPad;
@@ -427,7 +429,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
       const branchStart = Math.max(0, family.debutProgress - 0.09);
       const branchFill = clamp((progress - branchStart) / Math.max(family.debutProgress - branchStart, 0.02), 0, 1);
       const activeTipY = computeActiveTipY(progress, family, positionedTrunk, headerBottomY, flagshipTopY);
-      const flagshipLit = progress >= family.flagship.progress - 0.002;
+      const flagshipLit = progress >= family.flagship.progress;
       return {
         family,
         index,
@@ -463,7 +465,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
       trunkBottomY,
       flagshipTopY,
       flagshipHeight,
-      pillMaxWidth: Math.min(154, Math.max(110, Math.floor(colWidth - 14))),
+      pillMaxWidth: Math.min(154, Math.floor(colWidth - 10)),
       columns,
       yearLines,
       scanY,
@@ -915,7 +917,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
 
                     {/* Chronological Trunk Milestone Pills */}
                     {positionedTrunk.map(({ node, y }) => {
-                      const isLit = progress >= node.progress - 0.002;
+                      const isLit = progress >= node.progress;
                       const isFresh =
                         isLit && isMidGrowth && progress - node.progress < 0.065;
                       const isSelectedCard = activeCard?.item?.id === node.id;
@@ -966,7 +968,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
                       aria-label={`${family.name} 当前最新旗舰：${family.flagship.title} (${formatDisplayDate(family.flagship.date)})`}
                     >
                       <span className="gt-flagship-kicker">
-                        {formatDisplayDate(family.flagship.date).slice(0, 7)}
+                        旗舰 · {formatDisplayDate(family.flagship.date).slice(0, 7)}
                       </span>
                       <strong className="gt-flagship-name">{family.flagship.shortTitle}</strong>
                     </button>
