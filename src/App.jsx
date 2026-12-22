@@ -16,6 +16,7 @@ import {
   Eye,
   Fire,
   FlowArrow,
+  GitFork,
   GithubLogo,
   ListBullets,
   MagnifyingGlass,
@@ -44,9 +45,10 @@ import { buildMonthStops } from "./monthNavigation.js";
 import { TimelineScrubber } from "./TimelineScrubber.jsx";
 import { themeStore } from "./theme.js";
 import { VerdictBoard } from "./VerdictBoard.jsx";
+import { GenealogyTree } from "./GenealogyTree.jsx";
 import { verdicts } from "./verdicts.js";
 
-const VIEW_MODES = ["index", "panorama", "verdict"];
+const VIEW_MODES = ["index", "panorama", "tree", "verdict"];
 const HAMMER_COUNT = verdicts.filter((entry) => entry.tier === "hammer").length;
 
 function readUrlState() {
@@ -858,6 +860,7 @@ export function App() {
         <nav className="view-tabs" aria-label="视图切换">
           <button className={viewMode === "index" ? "active" : ""} onClick={() => setViewMode("index")}><ListBullets size={17} /> 节点库</button>
           <button className={viewMode === "panorama" ? "active" : ""} onClick={() => setViewMode("panorama")}><MapTrifold size={17} /> 全景图</button>
+          <button className={viewMode === "tree" ? "active" : ""} onClick={() => setViewMode("tree")}><GitFork size={17} /> 演进树</button>
           <button className={viewMode === "verdict" ? "active" : ""} onClick={() => setViewMode("verdict")}><Fire size={17} /> 从夯到拉</button>
         </nav>
         <div className="header-actions">
@@ -935,6 +938,8 @@ export function App() {
           </section>
           <footer className="library-footer"><AuthorCredit /></footer>
         </main>
+      ) : viewMode === "tree" ? (
+        <GenealogyTree onSelectRepoNode={setSelected} />
       ) : viewMode === "verdict" ? (
         <VerdictBoard nodes={nodes} selected={selected} onSelect={setSelected} onOpenLibrary={() => setViewMode("index")} />
       ) : (
