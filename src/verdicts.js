@@ -600,7 +600,7 @@ const editorialVerdicts = [
     nodeId: "node-297", tier: "top",
     review: "把模型凭据彻底挡在 OpenShell 沙箱外，这才是开源 Computer Use 该有的安全边界。",
     opposition: "OSWorld 2.1 严格分只有 44.4%，高分基于 Claude Opus 5.5，离开重沙箱部署并不轻快。",
-    evidence: "编辑基于仓库架构与 README 评估：NVIDIA 开源三段隔离代理 NOCA（12-16 首发、12-23 更新），搭配 Claude Opus 5.5 在 OSWorld 1.0 达 88.1%、OSWorld 2.1 严控 44.4%（含部分分 83.0%）、WebArena-Verified 达 76.4%。",
+    evidence: "编辑基于仓库架构与 README 评估：NVIDIA 开源三段隔离代理 NOCA（12-16 首发、12-23 更新），搭配 Claude Opus 5.5 在 OSWorld 1.0 达 88.1%、OSWorld 2.1 严格分 44.4%（含部分分 83.0%）、WebArena-Verified 达 76.4%。",
     source: source("GitHub · NVIDIA/NOCA", "https://github.com/NVIDIA/NOCA"),
   },
 ];
@@ -785,8 +785,8 @@ const communitySources = {
     { label: "HN 正式版反馈", url: "https://news.ycombinator.com/item?id=35554460" },
   ],
   "node-293": [
-    { label: "HN", url: "https://news.ycombinator.com/item?id=50999227" },
-    { label: "HN", url: "https://news.ycombinator.com/item?id=51019938" },
+    { label: "HN 分词器", url: "https://news.ycombinator.com/item?id=50999227" },
+    { label: "HN 硬件测试", url: "https://news.ycombinator.com/item?id=51019938" },
     { label: "X", url: "https://x.com/ArtificialAnlys/status/2135832027022971388" },
   ],
   "node-296": [
