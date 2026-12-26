@@ -25,11 +25,11 @@ const ids = (list) => Array.from(list, (node) => node.id);
 const added = nodes.filter((node) => node.origin === "supplement");
 
 test("the refresh retains every original ID and keeps supplementary records sequential", () => {
-  assert.equal(nodes.length, 292);
+  assert.equal(nodes.length, 299);
   assert.equal(new Set(nodes.map((node) => node.id)).size, nodes.length);
   for (let id = 1; id <= nodes.length; id++) assert.ok(byId(`node-${String(id).padStart(3, "0")}`));
-  assert.equal(added.length, 100);
-  assert.deepEqual(["products", "models", "tech"].map((section) => nodes.filter((node) => node.section === section).length), [123, 98, 71]);
+  assert.equal(added.length, 107);
+  assert.deepEqual(["products", "models", "tech"].map((section) => nodes.filter((node) => node.section === section).length), [125, 102, 72]);
 });
 
 test("the personal-agent line covers the milestone products instead of only Grok Bot", () => {
@@ -111,8 +111,8 @@ test("new dates show calendar dots and locate the actual first matching node", (
     assert.ok(Number.isFinite(target.node.left));
   }
   const latest = getLatestTimelineNode(layouts, matches, getPublishedDate);
-  assert.equal(latest.node.id, "node-244");
-  assert.equal(latest.date, "2026-10-31");
+  assert.equal(latest.node.id, "node-298");
+  assert.equal(latest.date, "2026-12-25");
 });
 
 test("corrections preserve provenance and evidence limits", () => {

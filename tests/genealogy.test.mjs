@@ -20,6 +20,7 @@ test("each family has one sourced flagship and keeps newer variants on the trunk
   for (const [id, flagshipTitle, variantTitle] of [
     ["qwen", "Qwen4-Max", "Qwen4-35B-A3B"],
     ["gemini", "Gemini 4 Carbon", "Gemini 4 Neon"],
+    ["kimi", "Kimi K3.1 Pro", "Kimi K3.2 Flash"],
   ]) {
     const { flagship, trunkNodes } = MODEL_FAMILIES.find((family) => family.id === id);
     assert.equal(flagship.title, flagshipTitle);
@@ -37,11 +38,17 @@ test("December releases light up in sequence before playback ends", () => {
     ["MiniMax M4", "2026-12-04"],
     ["GPT-6.3 Astra", "2026-12-11"],
     ["DeepSeek-V4.1-Flash-1214", "2026-12-14"],
+    ["Claude Opus 5.6 / Sonnet 5.6", "2026-12-21"],
+    ["Kimi K3.2 Flash", "2026-12-22"],
+    ["GLM-5.4", "2026-12-24"],
   ]);
   assert.ok(monthToProgress(parseDateToMonth("2026-12-01")) < releases[0].progress);
   assert.ok(releases[1].progress < releases[2].progress);
   assert.ok(releases[2].progress < releases[3].progress);
-  assert.ok(releases[3].progress < 1);
+  assert.ok(releases[3].progress < releases[4].progress);
+  assert.ok(releases[4].progress < releases[5].progress);
+  assert.ok(releases[5].progress < releases[6].progress);
+  assert.ok(releases[6].progress < 1);
   assert.equal(formatMonthNumeric(progressToMonth(1)), "2026.12");
 });
 

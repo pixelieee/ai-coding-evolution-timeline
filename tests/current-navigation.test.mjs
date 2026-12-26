@@ -11,8 +11,8 @@ const layouts = sections.map((id) => ({ id, nodes: nodes.filter((node) => node.s
 test("current uses the latest publication date, not the rightmost layout slot", () => {
   const result = getLatestTimelineNode(layouts, new Set(nodes.map((node) => node.id)), getPublishedDate);
   assert.equal(result.date, nodes.map(getPublishedDate).sort().at(-1));
-  assert.equal(result.node.title, "DeepSeek dsh-superagent");
-  assert.equal(result.sectionIndex, 0);
+  assert.equal(result.node.title, "Hy4.1-flash");
+  assert.equal(result.sectionIndex, 1);
 });
 
 test("current respects selected categories and matching search/month/stage IDs", () => {
