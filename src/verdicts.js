@@ -582,6 +582,27 @@ const editorialVerdicts = [
     evidence: "OpenAI 推出 Codex Platform：以桌面 Agent Harness 与 App Server 构成可扩展的平台层。",
     source: source("OpenAI 官方发布", "https://openai.com/news/product-releases/"),
   },
+  {
+    nodeId: "node-293", tier: "top",
+    review: "医疗榜涨 14 分冲顶确实能打，但日常写个分词器、跑自研 fuzz 都拦，还取消了 JSON 强保证。",
+    opposition: "在医疗与 DeepRSI v1.1 这类高合规长程场景，它靠 70 分榜首和 1987 Elo 拉开了真实差距。",
+    evidence: "Opus 5.6 医疗指数涨 14 分至 70 分、幻觉率降 25 个百分点；同期 Sonnet 5.6 拒答率由 0.3% 升至 2.9%，Structured Outputs 取消强保证且失败照常计费。",
+    source: source("Anthropic · Claude 5.6", "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"),
+  },
+  {
+    nodeId: "node-296", tier: "top",
+    review: "把极简终端和多人插件平台硬拆成四层，终于有人克制住把 CLI 改臃肿的冲动。",
+    opposition: "插件生态刚进公测，多人权限和外网隧道的日常运维门槛还没经过大团队检验。",
+    evidence: "Earendil 将 Pi 拆为 Pi AI、Pi Durable、Pi CLI 与 Pi Roam 四层，数据与凭据留在本机，发布帖在 HN 获 734 分。",
+    source: source("Earendil · Pi Goes Roaming", "https://earendil.com/posts/pi-roam/"),
+  },
+  {
+    nodeId: "node-297", tier: "top",
+    review: "把模型凭据彻底挡在 OpenShell 沙箱外，这才是开源 Computer Use 该有的安全边界。",
+    opposition: "OSWorld 2.1 严格分只有 44.4%，高分基于 Claude Opus 5.5，离开重沙箱部署并不轻快。",
+    evidence: "编辑基于仓库架构与 README 评估：NVIDIA 开源三段隔离代理 NOCA（12-16 首发、12-23 更新），搭配 Claude Opus 5.5 在 OSWorld 1.0 达 88.1%、OSWorld 2.1 严格分 44.4%（含部分分 83.0%）、WebArena-Verified 达 76.4%。",
+    source: source("GitHub · NVIDIA/NOCA", "https://github.com/NVIDIA/NOCA"),
+  },
 ];
 
 const communitySignals = {
@@ -650,6 +671,8 @@ const communitySignals = {
   "node-290": "HN 讨论几乎被定价淹没；细腻写作和对话有人认可，但开发者很难为微妙提升接受 30 倍级输入成本。",
   "node-291": "首发 HN 获得 1875 分和 1106 条评论，行业曾把它当成下一代应用入口；关闭时开发者只能迁移到 GPTs 与 Actions。",
   "node-292": "发布时被视为 Copilot 的第一个云厂商级对手；HN 实测反馈长期集中在补全质量落后，讨论随后随品牌一起转向 Amazon Q。",
+  "node-293": "口碑明显撕裂：医疗合规与 DeepRSI 长程评测获赞；写分词器（HN 1,115 分）、自研硬件 fuzz（HN 1,243 分）与 JSON 契约回退引发大量批评，同期 HN 月度净情绪榜上 Anthropic 与 OpenAI 同处 -34（DeepSeek 为 +4）。",
+  "node-296": "极简终端拥护者高度认可把 Pi CLI 与多人可视化平台解耦，避免工具链膨胀；外网隧道与插件权限边界仍在实测观察期。",
 };
 
 const communitySources = {
@@ -760,6 +783,14 @@ const communitySources = {
   "node-292": [
     { label: "HN 首发讨论", url: "https://news.ycombinator.com/item?id=31851373" },
     { label: "HN 正式版反馈", url: "https://news.ycombinator.com/item?id=35554460" },
+  ],
+  "node-293": [
+    { label: "HN 分词器", url: "https://news.ycombinator.com/item?id=50999227" },
+    { label: "HN 硬件测试", url: "https://news.ycombinator.com/item?id=51019938" },
+    { label: "X", url: "https://x.com/ArtificialAnlys/status/2135832027022971388" },
+  ],
+  "node-296": [
+    { label: "HN", url: "https://news.ycombinator.com/item?id=50993391" },
   ],
 };
 

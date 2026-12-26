@@ -37,6 +37,8 @@ import CodexIcon from "@lobehub/icons/es/Codex/components/Color.js";
 import GrokIcon from "@lobehub/icons/es/Grok/components/Mono.js";
 import GooseIcon from "@lobehub/icons/es/Goose/components/Mono.js";
 import OpenHandsIcon from "@lobehub/icons/es/OpenHands/components/Color.js";
+import NvidiaIcon from "@lobehub/icons/es/Nvidia/components/Color.js";
+import HunyuanIcon from "@lobehub/icons/es/Hunyuan/components/Color.js";
 import { getNodeResearch } from "./nodeSources.js";
 import { publicAssetUrl } from "./siteAssets.js";
 
@@ -63,7 +65,9 @@ const componentRules = [
   { pattern: /opencode/i, name: "OpenCode", Icon: OpenCodeIcon },
   { pattern: /manus/i, name: "Manus", Icon: ManusIcon },
   { pattern: /meta muse|meta ranking engineer|code llama/i, name: "Meta", Icon: MetaIcon },
-  { pattern: /^pi coding/i, name: "Pi", Icon: PiIcon },
+  { pattern: /^pi (?:coding|roam)/i, name: "Pi", Icon: PiIcon },
+  { pattern: /^nvidia/i, name: "NVIDIA", Icon: NvidiaIcon },
+  { pattern: /hy4\.1|hunyuan/i, name: "Tencent · Hunyuan", Icon: HunyuanIcon },
   { pattern: /^trae$/i, name: "TRAE", Icon: TraeIcon },
   { pattern: /codebuddy|workbuddy/i, name: "Tencent · CodeBuddy", Icon: CodeBuddyIcon },
   { pattern: /amazon q|codewhisperer/i, name: "AWS", Icon: AwsIcon },

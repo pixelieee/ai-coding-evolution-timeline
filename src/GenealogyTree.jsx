@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
   ArrowCounterClockwise,
   ArrowSquareOut,
@@ -32,9 +32,9 @@ import {
   TOTAL_MILESTONE_COUNT,
   YEAR_TICKS,
 } from "./genealogyData.js";
+import { PLAYBACK_MS, playbackProgress, playbackReducer, playbackTime } from "./genealogyPlayback.js";
 import "./GenealogyTree.css";
 
-const BASE_PLAYBACK_MS = 9200;
 const SPEED_OPTIONS = [0.5, 1, 2, 4];
 
 const FAMILY_ICONS = {
@@ -125,10 +125,14 @@ function computeActiveTipY(progress, family, positionedTrunk, headerBottomY, fla
 }
 
 export function GenealogyTree({ onSelectRepoNode }) {
-  const initialState = useMemo(() => readInitialPlaybackState(), []);
-  const [progress, setProgress] = useState(initialState.progress);
-  const [playing, setPlaying] = useState(initialState.playing);
-  const [speed, setSpeed] = useState(1);
+  const [playback, dispatch] = useReducer(playbackReducer, null, () => {
+    const { progress, playing } = readInitialPlaybackState();
+    return { ms: playbackTime(progress), lastFrame: playing ? performance.now() : null, speed: 1 };
+  });
+  const { ms, lastFrame, speed } = playback;
+  const playing = lastFrame !== null;
+  const finished = ms === PLAYBACK_MS;
+  const progress = playbackProgress(ms);
   const [hoveredFamilyId, setHoveredFamilyId] = useState(null);
   const [focusedFamilyId, setFocusedFamilyId] = useState(null);
   const [activeCard, setActiveCard] = useState(null);
@@ -140,8 +144,6 @@ export function GenealogyTree({ onSelectRepoNode }) {
   const stageRef = useRef(null);
   const mobileScrollRef = useRef(null);
   const hideTimerRef = useRef(null);
-  const rafRef = useRef(null);
-  const lastFrameRef = useRef(null);
 
   const isMobile = viewportWidth < 960;
 
@@ -166,57 +168,12 @@ export function GenealogyTree({ onSelectRepoNode }) {
     return () => ro.disconnect();
   }, [isMobile]);
 
-  // Smooth 60fps animation engine.
-  useEffect(() => {
-    if (!playing) {
-      lastFrameRef.current = null;
-      return undefined;
-    }
-
-    const tick = (now) => {
-      if (lastFrameRef.current === null) {
-        lastFrameRef.current = now;
-      }
-      const dt = Math.min(now - lastFrameRef.current, 64);
-      lastFrameRef.current = now;
-
-      setProgress((prev) => {
-        const next = prev + (dt / BASE_PLAYBACK_MS) * speed;
-        if (next >= 1) {
-          setPlaying(false);
-          return 1;
-        }
-        return next;
-      });
-      rafRef.current = window.requestAnimationFrame(tick);
-    };
-
-    rafRef.current = window.requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
-      lastFrameRef.current = null;
-    };
-  }, [playing, speed]);
-
-  // Keyboard shortcuts: Space to play/pause, Escape to dismiss pinned card.
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.target.closest("input, button, select, textarea, a")) return;
-      if (event.code === "Space") {
-        event.preventDefault();
-        setPlaying((isNowPlaying) => {
-          if (!isNowPlaying && progress >= 0.998) {
-            setProgress(0);
-          }
-          return !isNowPlaying;
-        });
-      } else if (event.key === "Escape") {
-        setActiveCard(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [progress]);
+  // Schedule the next tick only once React has committed this frame.
+  useLayoutEffect(() => {
+    if (playback.lastFrame === null) return undefined;
+    const frame = window.requestAnimationFrame((now) => dispatch({ type: "tick", now }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [playback]);
 
   useEffect(
     () => () => {
@@ -226,32 +183,31 @@ export function GenealogyTree({ onSelectRepoNode }) {
   );
 
   const togglePlay = useCallback(() => {
-    if (playing) {
-      setPlaying(false);
-    } else {
-      if (progress >= 0.998) {
-        setProgress(0);
+    dispatch({ type: "toggle", now: performance.now() });
+  }, []);
+
+  // Keyboard shortcuts: Space to play/pause, Escape to dismiss pinned card.
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.target.closest("input, button, select, textarea, a")) return;
+      if (event.code === "Space") {
+        event.preventDefault();
+        togglePlay();
+      } else if (event.key === "Escape") {
+        setActiveCard(null);
       }
-      setPlaying(true);
-    }
-  }, [playing, progress]);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [togglePlay]);
 
-  const replay = useCallback(() => {
-    setProgress(0);
-    setPlaying(true);
-  }, []);
-
-  const cycleSpeed = useCallback(() => {
-    setSpeed((curr) => {
-      const idx = SPEED_OPTIONS.indexOf(curr);
-      return SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
-    });
-  }, []);
+  const replay = () => dispatch({ type: "replay", now: performance.now() });
+  const setSpeed = (nextSpeed) => dispatch({ type: "speed", speed: nextSpeed, now: performance.now() });
+  const cycleSpeed = () => setSpeed(SPEED_OPTIONS[(SPEED_OPTIONS.indexOf(speed) + 1) % SPEED_OPTIONS.length]);
 
   const jumpToYear = useCallback((year) => {
-    setPlaying(false);
-    const targetMonth = year === 2026 ? 2026 * 12 + 11 : year * 12 + 5.5;
-    setProgress(monthToProgress(targetMonth));
+    const targetMonth = year === YEAR_TICKS.at(-1) ? year * 12 + 12 : year * 12 + 5.5;
+    dispatch({ type: "seek", progress: monthToProgress(targetMonth) });
   }, []);
 
   const cancelHideCard = useCallback(() => {
@@ -316,7 +272,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
     scroller.scrollTo({ left: targetLeft, behavior: "smooth" });
   }, []);
 
-  const currentMonth = useMemo(() => progressToMonth(progress), [progress]);
+  const currentMonth = Math.floor(progressToMonth(progress));
   const currentMonthLabel = useMemo(() => formatMonthNumeric(currentMonth), [currentMonth]);
 
   const litMilestoneCount = useMemo(() => {
@@ -473,10 +429,10 @@ export function GenealogyTree({ onSelectRepoNode }) {
   }, [isMobile, stageSize.width, stageSize.height, progress]);
 
   const activeHighlightFamily = hoveredFamilyId || focusedFamilyId;
-  const isMidGrowth = progress > 0.005 && progress < 0.996;
+  const isMidGrowth = ms > 0 && !finished;
 
   return (
-    <main className={`gt-page ${isMobile ? "gt-mobile" : "gt-desktop"}`}>
+    <main className={`gt-page ${isMobile ? "gt-mobile" : "gt-desktop"}`} style={{ "--gt-speed": speed }}>
       {/* Ambient cosmic glow backdrop */}
       <div className="gt-backdrop" aria-hidden="true">
         <div className="gt-aurora-root" />
@@ -919,7 +875,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
                     {positionedTrunk.map(({ node, y }) => {
                       const isLit = progress >= node.progress;
                       const isFresh =
-                        isLit && isMidGrowth && progress - node.progress < 0.065;
+                        isLit && isMidGrowth && Math.floor(node.monthValue) === currentMonth;
                       const isSelectedCard = activeCard?.item?.id === node.id;
 
                       return (
@@ -992,7 +948,7 @@ export function GenealogyTree({ onSelectRepoNode }) {
               title={playing ? "暂停（空格）" : "播放演进动效（空格）"}
             >
               {playing ? <Pause size={15} weight="fill" /> : <Play size={15} weight="fill" />}
-              <span>{playing ? "暂停" : progress >= 0.998 ? "重播" : "播放"}</span>
+              <span>{playing ? "暂停" : finished ? "重播" : "播放"}</span>
             </button>
 
             <button
@@ -1020,10 +976,9 @@ export function GenealogyTree({ onSelectRepoNode }) {
               min={0}
               max={1000}
               step={1}
-              value={Math.round(progress * 1000)}
+              value={finished ? 1000 : Math.min(999, Math.round(progress * 1000))}
               onChange={(e) => {
-                setPlaying(false);
-                setProgress(Number(e.currentTarget.value) / 1000);
+                dispatch({ type: "seek", progress: Number(e.currentTarget.value) / 1000 });
               }}
               aria-label="拖动演进时间轴（2017.06 至 2026.12）"
               aria-valuetext={currentMonthLabel}

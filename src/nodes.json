@@ -4868,5 +4868,194 @@
         }
       ]
     }
+  },
+  {
+    "id": "node-293",
+    "date": "2026-12-21",
+    "year": 2026,
+    "title": "Claude Opus 5.6 / Sonnet 5.6",
+    "section": "models",
+    "family": "Claude Opus",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "正式发布",
+    "summary": "1M 上下文维持 $4/$20 与 $2/$10 定价，医疗指数涨 14 分至 70 夺冠；同步上线四领域保守护栏并取消 JSON Schema 强保证。",
+    "detail": "Anthropic 同日推出 Claude Duet、3D Builds 与免费版默认 Sonnet 5.6。Artificial Analysis 测得 Opus 5.6 医疗榜首且幻觉率降 25 个百分点，而 Sonnet 5.6 拒答率由 0.3% 升至 2.9%，Structured Outputs 文档确认 5.5 后不再保证合法 JSON。",
+    "series": "Claude Opus",
+    "branchFrom": "node-226",
+    "research": {
+      "label": "Anthropic · Introducing Claude Opus 5.6 and Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Anthropic Docs · Structured Outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        },
+        {
+          "label": "HN · Tell HN: Claude Is Stopping My Everything",
+          "url": "https://news.ycombinator.com/item?id=51019938"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-294",
+    "date": "2026-12-22",
+    "year": 2026,
+    "title": "Kimi K3.2 Flash",
+    "section": "models",
+    "family": "Kimi",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "App 上线 / 计划开放 API 与权重",
+    "summary": "1M 上下文多模态与并行子代理模型，公布定价缓存输入 $0.006/1M token；Arena Max 实测位列 Code Arena WebDev 开源第一。",
+    "detail": "月之暗面于 12 月 22 日上线 App 端并宣布将在未来数周开放 API（公布价输入 $0.30 / 输出 $1.20 每百万 token，Quickstart 当前需联系销售开通）与开源权重；Code Arena 官方披露其 Max 档在 WebDev 开源权重组居首（中位成本 $0.30/任务）。",
+    "series": "Kimi",
+    "branchFrom": "node-232",
+    "research": {
+      "label": "Moonshot AI · Meet Kimi K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "Kimi Platform · K3.2 Flash Quickstart",
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+        },
+        {
+          "label": "Code Arena · Kimi K3.2 Flash (Max) WebDev 实测",
+          "url": "https://x.com/arena/status/2135240297693266172"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-295",
+    "date": "2026-12-24",
+    "year": 2026,
+    "title": "GLM-5.4 开源权重",
+    "section": "models",
+    "family": "GLM / MiniMax",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "开放权重",
+    "summary": "Z.ai 开放首个 Loop Transformer 架构旗舰权重 zai-org/GLM-5.4，首日适配 vLLM、SGLang 与 Transformers。",
+    "detail": "模型面向广义编码与长程多步工具执行，官方披露在 GB300 单并发下 vLLM 达 465 tok/s、8×GB300 SGLang 达 540 tok/s，1M 输入首字 21.7 秒。",
+    "series": "GLM",
+    "branchFrom": "node-143",
+    "research": {
+      "label": "HuggingFace · zai-org/GLM-5.4",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "kind": "开放权重",
+      "references": [
+        {
+          "label": "HN · zai-org/GLM-5.4 开源讨论",
+          "url": "https://news.ycombinator.com/item?id=51023701"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-296",
+    "date": "2026-12-21",
+    "year": 2026,
+    "title": "Pi Roam",
+    "section": "products",
+    "family": "开源 Harness",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "公测 / 开源",
+    "summary": "Earendil 将 Pi 家族拆为 Pi AI、Pi Durable、Pi CLI 与多人插件平台 Pi Roam 四层，数据与凭据留在用户本机。",
+    "detail": "Pi Roam 基于可抗崩溃的 Pi Durable 运行时与 Chord 构建，采用一切皆插件架构并保留细粒度多人权限；官方明确 Pi Roam 独立演进，保留极简终端 Pi CLI。",
+    "series": "Pi Agent",
+    "branchFrom": "node-039",
+    "research": {
+      "label": "Earendil · Pi Goes Roaming",
+      "url": "https://earendil.com/posts/pi-roam/",
+      "kind": "官方发布",
+      "references": [
+        {
+          "label": "GitHub · earendil-works/pi",
+          "url": "https://github.com/earendil-works/pi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "node-297",
+    "date": "2026-12-23",
+    "year": 2026,
+    "title": "NVIDIA NOCA",
+    "section": "products",
+    "family": "开源 Computer Use Agent",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "开源",
+    "summary": "NVIDIA 开源三段隔离桌面操作代理，用 Go CLI 路由器、OpenShell 沙箱与目标机 HTTPS 控制器把模型凭据彻底挡在沙箱外。",
+    "detail": "仓库首个 Release 发布于 2026-12-16、最新版本发布于 2026-12-23（UTC）。官方 README 披露其搭配 Claude Opus 5.5 在 OSWorld 1.0 达 88.1%（含部分分 90.8%）、OSWorld 2.1 达 44.4%（含部分分 83.0%）、WebArena-Verified 达 76.4%，内置工具审批流与全动作录屏回放。",
+    "series": "NVIDIA NOCA",
+    "research": {
+      "label": "GitHub · NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "kind": "官方仓库"
+    }
+  },
+  {
+    "id": "node-298",
+    "date": "2026-12-24",
+    "year": 2026,
+    "title": "Hy4.1-flash",
+    "section": "models",
+    "family": "Tencent · Hunyuan",
+    "stage": "04 协作型 Agent",
+    "developmentStage": "orchestrate",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "开放权重",
+    "summary": "腾讯开源面向 GUI 与电脑操作的轻量模型，把 WorkBuddy harness 纳入强化学习闭环，OSWorld 2.1 实测达到 74.9%。",
+    "detail": "2026-12-24 官宣并在 HuggingFace 开放权重，支持 vLLM 与 SGLang 首日部署，验证轻量开源权重结合真实执行 Harness 强化学习的 CUA 路线。",
+    "series": "Tencent Hunyuan",
+    "research": {
+      "label": "HuggingFace · tencent/Hy4.1-flash",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "kind": "开放权重"
+    }
+  },
+  {
+    "id": "node-299",
+    "date": "2026-12-23",
+    "year": 2026,
+    "title": "Neutrino-2",
+    "section": "tech",
+    "family": "Loop 架构 / 端侧压缩",
+    "stage": "02 推理与纠错",
+    "developmentStage": "reason",
+    "origin": "supplement",
+    "verifiedAt": "2026-12-26",
+    "status": "技术报告",
+    "summary": "Fermion Research 将 26.4B Looped 推理模型压缩 11 倍至 4.8 GB，在 16GB MacBook Air 跑出超 100 tok/s 速度。",
+    "detail": "研究页发布日期为 2026-12-23（12-24 在 HN 获 713 分），9 项基准保留官方 98.8% 精度，131K 上下文内存占用 6.3 GB，验证 Loop 权重共享与激进压缩的端侧推理上限。",
+    "series": "Neutrino-2",
+    "research": {
+      "label": "Fermion Research · Neutrino-2",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "kind": "研究报告",
+      "references": [
+        {
+          "label": "HN · Neutrino-2 讨论",
+          "url": "https://news.ycombinator.com/item?id=51033885"
+        }
+      ]
+    }
   }
 ]
