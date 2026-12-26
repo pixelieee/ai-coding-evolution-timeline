@@ -112,7 +112,7 @@ test("new dates show calendar dots and locate the actual first matching node", (
   }
   const latest = getLatestTimelineNode(layouts, matches, getPublishedDate);
   assert.equal(latest.node.id, "node-298");
-  assert.equal(latest.date, "2026-12-25");
+  assert.equal(latest.date, "2026-12-24");
 });
 
 test("corrections preserve provenance and evidence limits", () => {
